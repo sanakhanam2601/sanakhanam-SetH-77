@@ -1,0 +1,392 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PawCare | Veterinary Appointments</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <a href="#" class="brand">
+            <span class="brand-icon">🐾</span>
+            <span>
+                <strong>PawCare</strong>
+                <small>VETERINARY CLINIC</small>
+            </span>
+        </a>
+
+        <div class="side-caption">WORKSPACE</div>
+
+        <a href="#dashboard" class="nav-item active">🏠 Dashboard</a>
+        <a href="#appointments" class="nav-item">📅 Appointments</a>
+
+        <div class="sidebar-promo">
+            <div class="promo-icon">🐶</div>
+            <strong>Healthy pets, happy hearts!</strong>
+            <p>Manage your veterinary appointments with care and confidence.</p>
+        </div>
+
+        <div class="side-footer">
+            PAWCARE <span>✦</span> ADMIN
+            <br>
+            <small>Spring Boot + MySQL</small>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+        <!-- HEADER -->
+        <header class="header" id="dashboard">
+
+            <div>
+                <div class="breadcrumb">WORKSPACE / OVERVIEW</div>
+                <h1>Veterinary dashboard</h1>
+                <p class="subheading">
+                    Every pet deserves the best care. Manage appointments here.
+                </p>
+            </div>
+
+            <div class="header-actions">
+
+                <div class="api-status">
+                    <i id="statusDot" class="status-dot pending"></i>
+                    <span id="statusText">Connecting...</span>
+                </div>
+
+                <button class="button primary" id="addBtn">
+                    ＋ New appointment
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- STATISTICS -->
+        <section class="stats-grid">
+
+            <article class="stat-card stat-feature">
+                <div class="stat-label">
+                    Total appointments
+                    <span class="stat-symbol">📋</span>
+                </div>
+                <div class="stat-number" id="totalAppointments">0</div>
+                <div class="stat-note">All recorded appointments</div>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-label">
+                    Scheduled
+                    <span class="stat-symbol blue">📅</span>
+                </div>
+                <div class="stat-number" id="scheduledCount">0</div>
+                <div class="stat-note">Upcoming and scheduled</div>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-label">
+                    Completed
+                    <span class="stat-symbol green">✓</span>
+                </div>
+                <div class="stat-number" id="completedCount">0</div>
+                <div class="stat-note">Successfully completed</div>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-label">
+                    Consultation fees
+                    <span class="stat-symbol gold">₹</span>
+                </div>
+                <div class="stat-number" id="totalFees">₹0</div>
+                <div class="stat-note">Total recorded consultation fees</div>
+            </article>
+
+        </section>
+
+
+        <!-- PET CARE BANNER -->
+        <section class="welcome-banner">
+            <div>
+                <div class="banner-kicker">A LITTLE CARE GOES A LONG WAY</div>
+                <h2>Because every paw matters. 🐾</h2>
+                <p>Keep track of your furry patients and their visits.</p>
+            </div>
+            <div class="banner-emoji">🐕 🐈</div>
+        </section>
+
+
+        <!-- APPOINTMENTS -->
+        <section class="panel" id="appointments">
+
+            <div class="panel-heading">
+
+                <div>
+                    <div class="section-kicker">CLINIC MANAGEMENT</div>
+                    <h2>Appointment records</h2>
+                    <p class="panel-sub">
+                        View, book, update and manage veterinary appointments.
+                    </p>
+                </div>
+
+                <button class="button soft" id="refreshBtn">
+                    ↻ Refresh
+                </button>
+
+            </div>
+
+
+            <!-- SEARCH AND FILTERS -->
+            <div class="toolbar">
+
+                <label class="search">
+                    <span>⌕</span>
+                    <input
+                        type="search"
+                        id="searchInput"
+                        placeholder="Search pet, owner or veterinarian..."
+                    >
+                </label>
+
+                <select id="petFilter">
+                    <option value="">All pet types</option>
+                </select>
+
+                <select id="statusFilter">
+                    <option value="">All statuses</option>
+                </select>
+
+                <select id="sortFilter">
+                    <option value="date-asc">Earliest appointment</option>
+                    <option value="date-desc">Latest appointment</option>
+                    <option value="fee-desc">Highest fee</option>
+                    <option value="fee-asc">Lowest fee</option>
+                    <option value="pet-asc">Pet name A-Z</option>
+                </select>
+
+            </div>
+
+
+            <div id="alertBox" class="alert hidden" role="status"></div>
+
+
+            <!-- TABLE -->
+            <div class="table-container">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>PET DETAILS</th>
+                            <th>OWNER</th>
+                            <th>PET TYPE</th>
+                            <th>VETERINARIAN</th>
+                            <th>DATE & TIME</th>
+                            <th>FEE</th>
+                            <th>STATUS</th>
+                            <th>ACTIONS</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="appointmentTableBody">
+                        <tr>
+                            <td colspan="8" class="empty">
+                                Loading appointments...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+            </div>
+
+            <div class="table-bottom">
+                <span id="recordCount">Showing 0 appointments</span>
+                <span>Live data from Spring Boot API</span>
+            </div>
+
+        </section>
+
+
+        <footer>
+            PawCare <span>✦</span>
+            Veterinary Appointment Management System
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- ADD / EDIT MODAL -->
+<div class="modal-overlay hidden" id="modalOverlay">
+
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+
+        <div class="modal-top">
+
+            <div>
+                <div class="section-kicker">PET APPOINTMENT INFORMATION</div>
+                <h2 id="modalTitle">Book an appointment</h2>
+                <p class="panel-sub">
+                    Enter the pet and appointment details below.
+                </p>
+            </div>
+
+            <button type="button" class="close-button" id="closeBtn">×</button>
+
+        </div>
+
+
+        <form id="appointmentForm">
+
+            <input type="hidden" id="appointmentId">
+
+            <div class="form-grid">
+
+                <label class="field">
+                    Pet name <b>*</b>
+                    <input
+                        type="text"
+                        id="petName"
+                        maxlength="100"
+                        placeholder="e.g. Bruno"
+                        required
+                    >
+                </label>
+
+                <label class="field">
+                    Owner name <b>*</b>
+                    <input
+                        type="text"
+                        id="ownerName"
+                        maxlength="100"
+                        placeholder="Pet owner's name"
+                        required
+                    >
+                </label>
+
+                <label class="field">
+                    Pet type <b>*</b>
+                    <select id="petType" required>
+                        <option value="">Select pet type</option>
+                        <option>Dog</option>
+                        <option>Cat</option>
+                        <option>Rabbit</option>
+                        <option>Bird</option>
+                        <option>Fish</option>
+                        <option>Hamster</option>
+                        <option>Other</option>
+                    </select>
+                </label>
+
+                <label class="field">
+                    Veterinarian name <b>*</b>
+                    <input
+                        type="text"
+                        id="veterinarianName"
+                        maxlength="100"
+                        placeholder="Dr. Name"
+                        required
+                    >
+                </label>
+
+                <label class="field">
+                    Appointment date <b>*</b>
+                    <input type="date" id="appointmentDate" required>
+                </label>
+
+                <label class="field">
+                    Appointment time <b>*</b>
+                    <input type="time" id="appointmentTime" required>
+                </label>
+
+                <label class="field">
+                    Consultation fee (₹) <b>*</b>
+                    <input
+                        type="number"
+                        id="consultationFee"
+                        min="0"
+                        step="0.01"
+                        placeholder="e.g. 500"
+                        required
+                    >
+                </label>
+
+                <label class="field">
+                    Appointment status <b>*</b>
+                    <select id="appointmentStatus" required>
+                        <option value="">Select status</option>
+                        <option>Scheduled</option>
+                        <option>Confirmed</option>
+                        <option>Completed</option>
+                        <option>Cancelled</option>
+                    </select>
+                </label>
+
+            </div>
+
+            <div class="modal-actions">
+
+                <button type="button" class="button soft" id="cancelBtn">
+                    Cancel
+                </button>
+
+                <button type="submit" class="button primary" id="saveBtn">
+                    Book appointment
+                </button>
+
+            </div>
+
+        </form>
+
+    </section>
+
+</div>
+
+
+<!-- VIEW DETAILS MODAL -->
+<div class="modal-overlay hidden" id="viewOverlay">
+
+    <section class="modal view-modal">
+
+        <div class="modal-top">
+            <div>
+                <div class="section-kicker">PATIENT INFORMATION</div>
+                <h2>🐾 Appointment details</h2>
+                <p class="panel-sub">Complete veterinary appointment record.</p>
+            </div>
+
+            <button type="button" class="close-button" id="closeViewBtn">×</button>
+        </div>
+
+        <div id="viewDetails" class="view-details"></div>
+
+        <div class="modal-actions">
+            <button type="button" class="button soft" id="closeViewAction">
+                Close
+            </button>
+        </div>
+
+    </section>
+
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
